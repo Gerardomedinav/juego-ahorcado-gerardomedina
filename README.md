@@ -1,72 +1,68 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🎮 Juego del Ahorcado - React + Vite
 
-Currently, two official plugins are available:
+Una aplicación web interactiva del clásico juego del ahorcado, desarrollada con **React** y **Vite**. El objetivo es adivinar una palabra secreta, letra por letra, antes de que se agoten los intentos permitidos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Captura del juego](ahorcado_demo.png)
 
-## Expanding the ESLint configuration
+## 🚀 Especificaciones Técnicas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- ⚛️ **Framework:** React 18+ con Vite para desarrollo rápido.
+- 💡 **Lógica de juego:** Manejo de intentos, detección de victoria y derrota, generación de palabra aleatoria.
+- 🎯 **Componentes personalizados:**
+  - `HangImgen`: Muestra imágenes progresivas del ahorcado según los intentos.
+  - `letters`: Conjunto de letras disponibles para adivinar.
+  - `getRandomWord`: Función que genera una palabra aleatoria.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🧠 Funcionalidades Principales
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- Uso de **hooks nativos** de React (`useState`, `useEffect`) para manejar:
+  - Estado de la palabra secreta.
+  - Letras adivinadas.
+  - Condiciones de victoria o derrota.
+  - Reinicio del juego.
+- Importación y reutilización de **módulos locales** y **recursos estáticos** (imágenes, helpers).
+- Interfaz dinámica y responsiva.
+- Validaciones para evitar seguir jugando una vez terminado el juego.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 Estructura de Archivos
+
+```
+src/
+├── App.tsx              # Componente principal del juego
+├── App.css              # Estilos globales
+├── components/
+│   └── HangImgen.tsx    # Componente visual del ahorcado
+├── helpers/
+│   ├── getRandomWord.ts # Función para seleccionar palabra
+│   └── letters.ts       # Arreglo de letras
+└── assets/
+    └── img/
+        └── ahorcado.png # Imagen inicial del ahorcado
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🖱️ Instrucciones de Uso
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Cloná el repositorio o descargá los archivos.
+2. Instalá las dependencias:
+   ```bash
+   npm install
+   ```
+3. Ejecutá la app en modo desarrollo:
+   ```bash
+   npm run dev
+   ```
+4. Abrí el navegador en [http://localhost:5173](http://localhost:5173).
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-"# juego-ahorcado-gerardomedina" 
-# juego-ahorcado-gerardomedina
-# juego-ahorcado-gerardomedina
+
+
+---
+
+
+
+
+## 🌐 Demo en línea
+
+Podés jugar directamente en:  
+🔗 [https://juego-ahorcado-gerardomedina.netlify.app/](https://juego-ahorcado-gerardomedina.netlify.app/)
